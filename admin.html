@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src https:; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'">
+  <title>Painel T1 — Administração</title>
+  <style>
+    :root{color-scheme:light;--ink:#17212b;--muted:#586879;--line:#d8e0e7;--blue:#124e78;--pale:#f3f7fa;--red:#8b1e24;--green:#17623b}
+    *{box-sizing:border-box}body{margin:0;background:var(--pale);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{max-width:1100px;margin:0 auto;padding:24px 16px 56px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+    h1{font-size:1.7rem;margin:0}h2{font-size:1.25rem;margin:0 0 14px}.subtle{color:var(--muted)}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 2px 10px #17212b08}
+    label{display:block;font-weight:650;margin:12px 0 5px}input,textarea{width:100%;padding:10px 11px;border:1px solid #9aabb8;border-radius:7px;font:inherit;color:inherit;background:#fff}textarea{min-height:90px;resize:vertical}
+    button{font:inherit;font-weight:650;padding:9px 14px;border:1px solid var(--blue);border-radius:7px;background:var(--blue);color:white;cursor:pointer}button.secondary{background:white;color:var(--blue)}button.danger{background:white;color:var(--red);border-color:var(--red)}button:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+    .notice{padding:12px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;margin:12px 0}.notice.error{color:var(--red);border-color:#e1b8bb;background:#fff8f8}.notice.success{color:var(--green);border-color:#b6d7c4;background:#f5fff8}.hidden{display:none!important}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.wide{grid-column:1/-1}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:680px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top}th{font-size:.9rem;color:var(--muted)}td .row-actions{display:flex;gap:6px;flex-wrap:wrap}td button{padding:6px 9px;font-size:.9rem}a{color:var(--blue);overflow-wrap:anywhere}.pill{display:inline-block;padding:2px 8px;background:#eaf1f6;border-radius:99px;font-size:.85rem}
+    @media(max-width:650px){main{padding:16px 10px 40px}.card{padding:15px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}header{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+<main>
+  <header><div><h1>Painel editorial T1</h1><div class="subtle">Acesso restrito ao usuário administrador autorizado.</div></div><button id="logoutButton" class="secondary hidden" type="button">Sair</button></header>
+  <div id="globalMessage" class="notice hidden" role="status" aria-live="polite"></div>
+  <section id="setupWarning" class="notice error hidden" role="alert"></section>
+  <section id="loginPanel" class="card">
+    <h2>Entrar</h2><p class="subtle">Entre com o e-mail e a senha da conta previamente autorizada. Não há cadastro público neste painel.</p>
+    <form id="loginForm" autocomplete="on">
+      <label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="username" required maxlength="254">
+      <label for="password">Senha</label><input id="password" name="password" type="password" autocomplete="current-password" required>
+      <div class="actions"><button id="loginButton" type="submit">Entrar</button></div>
+    </form>
+  </section>
+  <div id="workspace" class="hidden">
+    <section class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h2>Notícias</h2><button id="newArticleButton" type="button" class="secondary">Nova notícia</button></div>
+      <p class="subtle">Rascunhos e publicações aparecem aqui. Publicar e despublicar exige uma ação explícita.</p>
+      <div class="actions"><button id="reloadArticles" type="button" class="secondary">Atualizar lista</button></div>
+      <div id="articlesMessage" class="notice hidden" role="status" aria-live="polite"></div>
+      <div class="table-wrap"><table><thead><tr><th>Título</th><th>Tema</th><th>Situação</th><th>Atualizada</th><th>Ações</th></tr></thead><tbody id="articlesRows"></tbody></table></div>
+    </section>
+    <section id="editorCard" class="card hidden">
+      <h2 id="editorHeading">Nova notícia</h2>
+      <form id="articleForm">
+        <input id="articleId" type="hidden">
+        <div class="grid">
+          <div class="wide"><label for="articleTitle">Título</label><input id="articleTitle" maxlength="180" required></div>
+          <div class="wide"><label for="articleSummary">Resumo</label><textarea id="articleSummary" maxlength="1200" required></textarea></div>
+          <div><label for="articleTheme">Tema</label><input id="articleTheme" maxlength="80" required></div>
+          <div><label for="sourceName">Fonte (nome, opcional)</label><input id="sourceName" maxlength="160"></div>
+          <div class="wide"><label for="sourceUrl">Link da fonte (opcional; somente http/https)</label><input id="sourceUrl" type="url" maxlength="2048" inputmode="url" placeholder="https://..."></div>
+        </div>
+        <div class="actions">
+          <button type="submit" data-publish="false">Salvar como rascunho</button>
+          <button type="submit" data-publish="true">Salvar e publicar</button>
+          <button id="unpublishButton" type="button" class="danger hidden">Despublicar</button>
+          <button id="cancelEdit" type="button" class="secondary">Cancelar</button>
+        </div>
+      </form>
+    </section>
+    <section class="card">
+      <h2>Envios de leitores</h2><p class="subtle">Somente o administrador autorizado pode consultar ou excluir sugestões.</p>
+      <div class="actions"><button id="reloadTips" type="button" class="secondary">Atualizar envios</button></div>
+      <div id="tipsMessage" class="notice hidden" role="status" aria-live="polite"></div>
+      <div class="table-wrap"><table><thead><tr><th>Data</th><th>Nome</th><th>Tema</th><th>Texto enviado</th><th>Ação</th></tr></thead><tbody id="tipsRows"></tbody></table></div>
+    </section>
+  </div>
+</main>
+<script src="./config.js"></script>
+<script src="./admin.js" defer></script>
+</body>
+</html>
