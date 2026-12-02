@@ -1,0 +1,3 @@
+PREPARAÇÃO, NÃO PUBLICADA
+
+O site e o painel precisam de um projeto Supabase, uma conta de administrador autorizada e uma hospedagem HTTPS. Configure somente a URL e chave pública do projeto em site/config.js. Nunca inclua senha ou chave secreta. Execute banco/schema.sql apenas em um projeto novo e configure o UUID de administrador com acesso privilegiado. Desative cadastros públicos. Teste permissões reais, proteção contra spam, publicação, recebimento de pautas e HTTPS antes de conectar o domínio. As 8 notícias copiadas são arquivo antigo. A conexão ao site anterior não é automática. O painel antigo continua desprotegido e não deve ser utilizado para publicação.
