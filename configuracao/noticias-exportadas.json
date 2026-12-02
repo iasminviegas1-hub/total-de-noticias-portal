@@ -1,0 +1,71 @@
+{
+  "news": [
+    {
+      "date": "7 NOV",
+      "theme": "Cultura",
+      "title": "Expo Favela 2026 segue neste sábado na Fiergs",
+      "source": "https://prefeitura.poa.br/smc/noticias/para-sabado-de-manha-expo-favela-2026-segue-neste-sabado-na-fiergs",
+      "summary": "A programação reúne mais de 150 expositores, palestras, rodadas de negócios e atrações culturais; as atividades no estande municipal terminam às 17h.",
+      "sourceName": "Prefeitura de Porto Alegre"
+    },
+    {
+      "date": "7 NOV",
+      "theme": "Serviço",
+      "title": "Dmae realiza mutirão de atendimento na Vila Santo Agostinho",
+      "source": "https://www.prefeitura.poa.br/gcs/noticias/previsao-de-pautas-sabado-7-de-novembro-e-domingo-8",
+      "summary": "Ação com o Procon Porto Alegre atende moradores do Sarandi para regularização de pendências, das 10h às 15h.",
+      "sourceName": "Prefeitura de Porto Alegre / Dmae"
+    },
+    {
+      "date": "7 NOV",
+      "theme": "Cultura",
+      "title": "Festival Africano ocupa o Centro Histórico com gastronomia e cultura",
+      "source": "https://prefeitura.poa.br/smpg/noticias/festival-africano-ocupa-o-centro-historico-neste-sabado-com-gastronomia-e-cultura",
+      "summary": "Evento gratuito na rua Coronel Genuíno reúne gastronomia, música, arte, moda, oficinas e feira de produtos locais, das 10h às 18h.",
+      "sourceName": "Prefeitura de Porto Alegre"
+    },
+    {
+      "date": "6 NOV",
+      "theme": "Trânsito",
+      "title": "Corridas e eventos movimentam o trânsito em Porto Alegre neste final de semana",
+      "source": "https://prefeitura.poa.br/eptc/noticias/corridas-e-eventos-movimentam-o-transito-em-porto-alegre-neste-final-de-semana",
+      "summary": "EPTC prevê monitoramento e bloqueios em diferentes regiões da Capital por corridas, shows, Enem e Feira do Livro entre sexta e domingo.",
+      "sourceName": "Prefeitura de Porto Alegre / EPTC"
+    },
+    {
+      "date": "6 NOV",
+      "theme": "Cidade",
+      "title": "Três praças recebem melhorias nesta semana em diferentes regiões da Capital",
+      "source": "https://prefeitura.poa.br/smsurb/noticias/tres-pracas-recebem-melhorias-nesta-semana-em-diferentes-regioes-da-capital",
+      "summary": "Belém Novo, Restinga e Vila Assunção receberam manutenção; a praça Lucy da Silva Bottini, na Hípica, ganhou academia ao ar livre.",
+      "sourceName": "Prefeitura de Porto Alegre"
+    },
+    {
+      "date": "6 NOV",
+      "theme": "Comunidade",
+      "title": "Expo Favela 2026 começa com foco no empreendedorismo das periferias",
+      "source": "https://prefeitura.poa.br/gp/noticias/expo-favela-2026-comeca-com-foco-no-empreendedorismo-das-periferias",
+      "summary": "Evento na Fiergs reúne mais de 150 expositores, palestras, rodadas de negócios e atrações culturais até sábado.",
+      "sourceName": "Prefeitura de Porto Alegre"
+    },
+    {
+      "date": "2 NOV",
+      "theme": "Trânsito",
+      "title": "Porto Alegre amplia monitoramento em cruzamentos com maior registro de acidentes graves",
+      "source": "https://www.prefeitura.poa.br/eptc/noticias/monitoramento-com-detectores-de-avanco-de-sinal-sera-ampliado-em-mais-dois",
+      "summary": "EPTC iniciou o monitoramento de novos pontos com Detectores de Avanço de Sinal. A medida inclui cruzamentos nas avenidas Sertório com Ceará e Ipiranga com Silva Só e São Manoel.",
+      "imageUrl": "https://www.prefeitura.poa.br/sites/default/files/styles/horizontal_grande/http/bancodeimagens.portoalegre.rs.gov.br/sites/default/files/2026/10/27/20261027_das_silva_so%2520%25284%2529.jpg?itok=eqNerm0u",
+      "sourceName": "Prefeitura de Porto Alegre / EPTC",
+      "imageCredit": "Gustavo Roth / EPTC / PMPA"
+    },
+    {
+      "date": "3 NOV",
+      "theme": "Serviço",
+      "title": "Sine Municipal oferta 1.716 vagas de emprego em Porto Alegre",
+      "source": "https://www.prefeitura.poa.br/smidh/noticias/sine-municipal-inicia-semana-com-cerca-de-17-mil-vagas-de-emprego",
+      "summary": "São 1.390 vagas em diferentes áreas e mais 326 oportunidades destinadas a pessoas com deficiência, segundo a Prefeitura.",
+      "sourceName": "Prefeitura de Porto Alegre"
+    }
+  ],
+  "updatedAt": "2026-11-07T08:02:34-03:00"
+}
