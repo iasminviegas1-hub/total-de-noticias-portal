@@ -1,0 +1,1 @@
+Portal em preparação. Não ativar domínio antes de configurar e testar o painel e as permissões.
